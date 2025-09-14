@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        form {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        legend {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #1f2937;
+            padding: 0 0.5rem;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4f46e5;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease-in-out;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #4f46e5;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease-in-out;
+        }
+        input[type="range"]:hover::-webkit-slider-thumb {
+            background: #4338ca;
+        }
+        input[type="range"]:hover::-moz-range-thumb {
+            background: #4338ca;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="container mx-auto p-4">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Course Registration Form</h1>
+            <p class="text-gray-500 mt-2">Join our platform and start your learning journey!</p>
+        </header>
+
+        <form action="/submit-registration" method="POST" class="space-y-6">
+
+            <!-- Personal Information -->
+            <fieldset class="border border-gray-300 p-6 rounded-lg space-y-4">
+                <legend class="text-lg font-semibold text-gray-700 px-2">Personal Information</legend>
+                
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name<span class="text-red-500">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="John Doe" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address<span class="text-red-500">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="john.doe@example.com" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+                
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g., +123-456-7890"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+
+                <div>
+                    <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" min="1950-01-01" max="2010-12-31"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+
+                <div>
+                    <label for="profilePicture" class="block text-sm font-medium text-gray-700 mb-1">Profile Picture</label>
+                    <input type="file" id="profilePicture" name="profilePicture" accept="image/*"
+                           class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100">
+                </div>
+            </fieldset>
+
+            <!-- Academic Background -->
+            <fieldset class="border border-gray-300 p-6 rounded-lg space-y-4">
+                <legend class="text-lg font-semibold text-gray-700 px-2">Academic Background</legend>
+
+                <div>
+                    <label for="educationLevel" class="block text-sm font-medium text-gray-700 mb-1">Current Education Level</label>
+                    <select id="educationLevel" name="educationLevel"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                        <option value="" disabled selected>Select your level</option>
+                        <option value="highSchool">High School</option>
+                        <option value="bachelors">Bachelor's</option>
+                        <option value="masters">Master's</option>
+                        <option value="phd">PhD</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="fieldOfStudy" class="block text-sm font-medium text-gray-700 mb-1">Field of Study</label>
+                    <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="e.g., Computer Science"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+
+                <div>
+                    <label for="yearsExperience" class="block text-sm font-medium text-gray-700 mb-1">Years of Experience in Programming</label>
+                    <input type="number" id="yearsExperience" name="yearsExperience" min="0" max="20" value="0"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm">
+                </div>
+            </fieldset>
+            
+            <!-- Course Preferences -->
+            <fieldset class="border border-gray-300 p-6 rounded-lg space-y-4">
+                <legend class="text-lg font-semibold text-gray-700 px-2">Course Preferences</legend>
+                
+                <!-- Learning Mode -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Learning Mode</label>
+                    <div class="flex items-center space-x-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="learningMode" value="online" class="form-radio text-indigo-600 rounded-full" checked>
+                            <span class="ml-2 text-gray-700">Online</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="learningMode" value="offline" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">Offline</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="learningMode" value="hybrid" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">Hybrid</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Course Categories -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Course Categories</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" name="courseCategory" value="webDev" class="form-checkbox text-indigo-600 rounded">
+                            <span class="ml-2 text-gray-700">Web Development</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" name="courseCategory" value="mobileDev" class="form-checkbox text-indigo-600 rounded">
+                            <span class="ml-2 text-gray-700">Mobile App Development</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" name="courseCategory" value="dataScience" class="form-checkbox text-indigo-600 rounded">
+                            <span class="ml-2 text-gray-700">Data Science</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" name="courseCategory" value="aiMl" class="form-checkbox text-indigo-600 rounded">
+                            <span class="ml-2 text-gray-700">AI/ML</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" name="courseCategory" value="devOps" class="form-checkbox text-indigo-600 rounded">
+                            <span class="ml-2 text-gray-700">DevOps</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Preferred Schedule -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Schedule</label>
+                    <div class="flex items-center space-x-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="schedule" value="weekdays" class="form-radio text-indigo-600 rounded-full" checked>
+                            <span class="ml-2 text-gray-700">Weekdays</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="schedule" value="weekends" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">Weekends</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="schedule" value="flexible" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">Flexible</span>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Additional Information -->
+            <fieldset class="border border-gray-300 p-6 rounded-lg space-y-4">
+                <legend class="text-lg font-semibold text-gray-700 px-2">Additional Information</legend>
+                
+                <div>
+                    <label for="experienceLevel" class="block text-sm font-medium text-gray-700 mb-1">Programming Experience Level</label>
+                    <input type="range" id="experienceLevel" name="experienceLevel" min="1" max="10" value="5"
+                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs mt-1 text-gray-500">
+                        <span>1 (Beginner)</span>
+                        <span>10 (Expert)</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="specialComments" class="block text-sm font-medium text-gray-700 mb-1">Special Requirements or Comments</label>
+                    <textarea id="specialComments" name="specialComments" rows="4" placeholder="e.g., I need a course with flexible timings."
+                              class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-sm"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Contact Method</label>
+                    <div class="flex items-center space-x-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="contactMethod" value="email" class="form-radio text-indigo-600 rounded-full" checked>
+                            <span class="ml-2 text-gray-700">Email</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="contactMethod" value="phone" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">Phone</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="contactMethod" value="sms" class="form-radio text-indigo-600 rounded-full">
+                            <span class="ml-2 text-gray-700">SMS</span>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Terms and Conditions -->
+            <fieldset class="border border-gray-300 p-6 rounded-lg space-y-4">
+                <legend class="text-lg font-semibold text-gray-700 px-2">Terms and Conditions</legend>
+
+                <div>
+                    <label for="agreeTerms" class="inline-flex items-center">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required
+                               class="form-checkbox text-indigo-600 rounded">
+                        <span class="ml-2 text-sm text-gray-700">I agree to the Terms and Conditions<span class="text-red-500">*</span></span>
+                    </label>
+                </div>
+                
+                <div>
+                    <label for="newsletter" class="inline-flex items-center">
+                        <input type="checkbox" id="newsletter" name="newsletter"
+                               class="form-checkbox text-indigo-600 rounded">
+                        <span class="ml-2 text-sm text-gray-700">I want to receive newsletters and updates</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end space-x-4 mt-6">
+                <button type="reset" class="px-6 py-2 text-sm font-medium rounded-md text-gray-700 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors">
+                    Reset
+                </button>
+                <button type="submit" class="px-6 py-2 text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+                    Submit Registration
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
